@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>食未 隐私政策</title><style>
+body{max-width:680px;margin:0 auto;padding:24px 16px 48px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#1d1d1f;line-height:1.7}
+h1{font-size:1.6em} h2{font-size:1.25em;margin-top:1.8em} h3{font-size:1.05em}
+blockquote{margin:0;padding:8px 14px;border-left:3px solid #d2d2d7;color:#6e6e73;background:#f5f5f7;border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.92em} th,td{border:1px solid #d2d2d7;padding:6px 10px;text-align:left} th{background:#f5f5f7}
+a{color:#0066cc}
+</style></head>
+<body><h1>食未 隐私政策</h1>
+<blockquote>
+<p>版本：1.0-draft · 生效日期：上架日回填（当前为草稿） · 联系我们：leerekanne@163.com</p>
+</blockquote>
+<h2>一句话总结</h2>
+<p>食未是一款本地记录工具：你的餐食照片、打卡记录和设置，都只保存在你自己的手机里。食未<strong>没有账号体系，没有服务器，不收集你的任何数据，也不做任何形式的追踪</strong>。</p>
+<h2>我们不收集你的数据</h2>
+<p>食未<strong>不收集任何个人数据</strong>。在 App Store 的「App 隐私」标签中，我们声明的是「数据不收集」（Data Not Collected），这与 App 内的隐私清单 <code>Shiwei/PrivacyInfo.xcprivacy</code> 完全一致。</p>
+<p>具体来说：</p>
+<ul>
+<li><strong>没有账号体系</strong>：使用食未不需要注册、登录，也不会要求你提供姓名、邮箱、手机号等任何身份信息。</li>
+<li><strong>没有服务器</strong>：所有数据都保存在你的设备上，不会上传到任何服务端，也不存在服务器存储。</li>
+<li><strong>没有第三方 SDK</strong>：App 内没有接入任何第三方统计、广告或分析类 SDK，不存在 SDK 收集数据的情况。</li>
+<li><strong>不做追踪</strong>：我们不使用任何追踪技术，不投放广告，也不读取广告标识符（IDFA）。</li>
+<li><strong>不出售数据</strong>：我们没有任何可出售的数据，也绝不向第三方提供你的数据。</li>
+</ul>
+<h2>数据存在哪里</h2>
+<h3>照片与记录</h3>
+<ul>
+<li>你拍摄或选择的餐食照片，会先压缩到合适尺寸，再保存到本机的 <code>Application Support/MealPhotos/</code> 目录（见 <code>Shiwei/Services/ImageStore.swift</code>）。</li>
+<li>打卡记录（哪一天、哪一餐、备注等）保存在本机的 SwiftData 数据库里（见 <code>Shiwei/Persistence/ModelContainerFactory.swift</code>）。</li>
+<li>这些数据只属于你的手机，我们无法访问，也无法读取。</li>
+</ul>
+<h3>设置开关</h3>
+<ul>
+<li>你在「照片与存储」里做的设置（比如「同时保存到相册」开关）保存在系统 <code>UserDefaults</code> 里（见 <code>Shiwei/Features/Settings/PhotoStorageSettingsView.swift</code>），只在本机生效。</li>
+</ul>
+<h3>通知</h3>
+<ul>
+<li>食未的用餐提醒、试用到期与续费提醒，都是<strong>本地通知</strong>，由 iOS 系统在你的手机上按计划触发（见 <code>Shiwei/Services/ReminderService.swift</code>）。</li>
+<li>这些通知不经过任何服务器，通知内容也不会离开你的设备。</li>
+</ul>
+<h3>内购与收据</h3>
+<ul>
+<li>会员订阅与买断通过苹果的 App Store（StoreKit 2）完成（见 <code>Shiwei/Services/EntitlementStore.swift</code>）。</li>
+<li>购买、扣费、退款全部由苹果处理；交易收据只在你的设备与苹果之间流转，不会发送给我们，也不会上传。</li>
+</ul>
+<h2>相册镜像（可选功能）</h2>
+<p>食未有一个可选的「同时保存到相册」开关，<strong>默认关闭</strong>。</p>
+<ul>
+<li>开启后，用相机拍摄的餐食照片会额外保存一份副本到系统「照片」App 的「食未」相簿里，方便你在系统相册里也能看到。</li>
+<li>为此，App 需要向你申请「<strong>访问照片（读取/写入）</strong>」权限（实现见 <code>Shiwei/Services/PhotoAlbumSaver.swift</code>）。</li>
+<li>这个功能<strong>仅在本机相簿内读写，不上传、不收集</strong>，因此不属于「收集」——照片始终留在你的设备上，没有离开本机。</li>
+<li>需要特别说明：<strong>在 App 里删除一条打卡记录时，不会随之删除</strong>已保存到系统「食未」相簿里的副本；如果你希望连相册里的副本一起删掉，需要在系统「照片」App 里自行删除。</li>
+</ul>
+<h2>删除你的数据</h2>
+<p>如果你不想再使用食未，<strong>删除 App 即删除 App 内数据</strong>（打卡记录、照片文件、设置、通知计划、内购查询状态）。</p>
+<p>⚠️ 有一点需要留意：<strong>若你曾开启「同时保存到相册」，系统「照片」App 中「食未」相簿里的副本不会随之删除，需要在「照片」里自行删除</strong>。这些副本是系统相册里的照片，App 无法替你删除。</p>
+<h2>未成年人</h2>
+<p>食未面向所有年龄段的用户。未成年人使用本 App 及进行内购时，应取得监护人的同意。</p>
+<h2>联系我们</h2>
+<p>如果你对隐私政策有任何疑问，可以通过以下方式联系我们：</p>
+<ul>
+<li>邮箱：leerekanne@163.com</li>
+<li>本文在线地址：https://yangkai3129-dev.github.io/shiwei-legal/privacy/</li>
+</ul></body></html>
